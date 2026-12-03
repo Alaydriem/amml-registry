@@ -27,6 +27,14 @@
   },
   "versions": [
     {
+      "version": "26.65.2",
+      "api_version": 3,
+      "asset": "https://github.com/alaydriem/amml-peek/releases/download/26.65.2/peek-26.65.2-windows-x64.zip",
+      "sha256": "9087f676d0c4e29498ea4a464194551e720327ede5977dfa8a2ff3eb3386f374",
+      "size": 721973,
+      "published": "2026-12-03T02:55:49Z"
+    },
+    {
       "version": "26.63.8",
       "api_version": 3,
       "asset": "https://github.com/alaydriem/amml-peek/releases/download/26.63.8/peek-26.63.8-windows-x64.zip",
