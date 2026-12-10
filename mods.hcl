@@ -1,10 +1,11 @@
-# Which repos may publish into this registry, and which mods are core or default.
+# Which repos may publish into this registry, and which mods are core, default or optional.
 #
 # A release is listed only when its repo matches the repo named here. Private repos do not publish
 # (by convention: nothing enforces it), so @alaydriem/dejavu is not listed while its repo is private.
 #
-# core    the launcher installs the mod into every instance and never offers to remove it
-# default the launcher installs the mod into new instances; the player can remove it
+# core     the launcher installs the mod into every instance and never offers to remove it
+# default  the launcher installs the mod into new instances; the player can remove it
+# optional the launcher offers the mod, unticked, when it makes a new instance; core and default win over it
 
 amml {
   repo = "alaydriem/amml"
@@ -76,6 +77,6 @@ mod "alaydriem" "dynamic-lighting" {
 }
 
 mod "alaydriem" "headless-input" {
-  repo    = "alaydriem/amml-headless-input"
-  default = false
+  repo     = "alaydriem/amml-headless-input"
+  optional = true
 }

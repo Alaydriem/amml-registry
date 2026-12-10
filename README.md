@@ -27,9 +27,12 @@ The launcher's default registry URL is the GitHub Pages address of `registry.jso
 
 ## The allow list
 
-`mods.hcl` says which repos may publish, and which mods are `core` (installed into every instance, never removable) or
-`default` (installed into new instances). To add a mod, send a pull request that adds a `mod` block. Private repos do not
-publish, by convention.
+`mods.hcl` says which repos may publish, and which mods are `core` (installed into every instance, never removable),
+`default` (installed into new instances) or `optional` (offered unticked when a new instance is made; `core` and `default`
+win over it). A mod with none of these is only installed when the player adds it. To add a mod, send a pull request that
+adds a `mod` block. Private repos do not publish, by convention.
+
+The `optional` key needs an AMML registry tool that knows it: merge the AMML change before a `mods.hcl` that uses it.
 
 ## Retry or backfill
 
