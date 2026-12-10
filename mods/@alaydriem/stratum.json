@@ -27,6 +27,30 @@
   },
   "versions": [
     {
+      "version": "26.65.3",
+      "api_version": 3,
+      "asset": "https://github.com/alaydriem/amml-stratum/releases/download/26.65.3/stratum-26.65.3-windows-x64.zip",
+      "sha256": "74bba7ebac1a3efb9e831fe691acc64feb6eabd29019f7a44c6ed02a10597c30",
+      "size": 3975836,
+      "published": "2026-12-04T22:27:54Z"
+    },
+    {
+      "version": "26.65.2",
+      "api_version": 3,
+      "asset": "https://github.com/alaydriem/amml-stratum/releases/download/26.65.2/stratum-26.65.2-windows-x64.zip",
+      "sha256": "99bd749196a13b2e4a7fc9d4036a3a78b062a57ee761adef5ddbef593c059d71",
+      "size": 3978416,
+      "published": "2026-12-03T03:05:52Z"
+    },
+    {
+      "version": "26.63.8",
+      "api_version": 3,
+      "asset": "https://github.com/alaydriem/amml-stratum/releases/download/26.63.8/stratum-26.63.8-windows-x64.zip",
+      "sha256": "a10f59177912f6e3393ce19cc1cc8659e8ddbf6bda920363e5750861e2ee2e31",
+      "size": 3955289,
+      "published": "2026-11-27T04:47:08Z"
+    },
+    {
       "version": "26.63.6",
       "api_version": 2,
       "asset": "https://github.com/alaydriem/amml-stratum/releases/download/26.63.6/stratum-26.63.6-windows-x64.zip",
