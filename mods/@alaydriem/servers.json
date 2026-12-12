@@ -1,0 +1,38 @@
+{
+  "schema": 2,
+  "id": "@alaydriem/servers",
+  "namespace": "alaydriem",
+  "name": "servers",
+  "repo": "alaydriem/amml-servers",
+  "core": false,
+  "default": false,
+  "optional": true,
+  "listing": {
+    "title": "Servers",
+    "summary": "Put your own servers on the Servers tab, with their own images, taglines and activities.",
+    "description": "Customize the Servers tab with your own featured servers. Add them in the mod settings or load them from a\nserver list URL, with custom images, taglines, news and activities, and the live player count.\n",
+    "authors": [
+      "Charles R. Portwood II"
+    ],
+    "license": "BSD-3-Clause",
+    "source": "https://github.com/alaydriem/amml-servers",
+    "homepage": "https://github.com/alaydriem/amml-servers#readme",
+    "tags": [
+      "servers",
+      "multiplayer",
+      "client",
+      "ui"
+    ],
+    "icon": "icons/@alaydriem/servers.png"
+  },
+  "versions": [
+    {
+      "version": "26.70.0",
+      "api_version": 3,
+      "asset": "https://github.com/alaydriem/amml-servers/releases/download/26.70.0/servers-26.70.0-windows-x64.zip",
+      "sha256": "e4474a0d4fa6f97edb8180e3b3523e969d7f8ef0ccb65bcbdeb409c940639194",
+      "size": 1940920,
+      "published": "2026-12-12T20:53:41Z"
+    }
+  ]
+}

@@ -1,8 +1,8 @@
 {
   "schema": 2,
   "name": "Official",
-  "published": "2026-12-12T19:25:20Z",
-  "mod_count": 14,
+  "published": "2026-12-12T20:53:41Z",
+  "mod_count": 15,
   "amml": {
     "repo": "alaydriem/amml",
     "versions": [
@@ -186,14 +186,14 @@
         "pages": 1
       },
       "3": {
-        "mods": 14,
+        "mods": 15,
         "pages": 1
       }
     }
   },
   "names": {
     "path": "names.json",
-    "sha256": "66a98acf19717a156e43acc27ef8f950b1ede15e26c5bd4f286b643ba2105587",
-    "size": 1334
+    "sha256": "a110b910dafe8c40ae4cb9eb659fcb643e4147e13a2bf674c3bfb47269dee284",
+    "size": 1413
   }
 }
