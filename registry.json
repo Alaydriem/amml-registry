@@ -1,7 +1,7 @@
 {
   "schema": 2,
   "name": "Official",
-  "published": "2026-12-12T19:07:53Z",
+  "published": "2026-12-12T19:25:20Z",
   "mod_count": 14,
   "amml": {
     "repo": "alaydriem/amml",
@@ -193,7 +193,7 @@
   },
   "names": {
     "path": "names.json",
-    "sha256": "835b34c0c2bfb3caf39e1d390ce1699eb07b90a05ed7ed5363ab976b6b7296e5",
-    "size": 1331
+    "sha256": "66a98acf19717a156e43acc27ef8f950b1ede15e26c5bd4f286b643ba2105587",
+    "size": 1334
   }
 }
