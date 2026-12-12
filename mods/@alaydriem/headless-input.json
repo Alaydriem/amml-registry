@@ -6,6 +6,7 @@
   "repo": "alaydriem/amml-headless-input",
   "core": false,
   "default": false,
+  "optional": true,
   "listing": {
     "title": "Headless Input",
     "summary": "Drives the local player with injected input, from live MCP calls or a control file.",
