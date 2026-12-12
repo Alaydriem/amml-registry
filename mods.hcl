@@ -80,3 +80,8 @@ mod "alaydriem" "headless-input" {
   repo     = "alaydriem/amml-headless-input"
   optional = true
 }
+
+mod "alaydriem" "servers" {
+  repo     = "alaydriem/amml-servers"
+  optional = true
+}
