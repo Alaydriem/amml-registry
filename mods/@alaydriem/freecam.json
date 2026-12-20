@@ -27,6 +27,14 @@
   },
   "versions": [
     {
+      "version": "26.71.1",
+      "api_version": 3,
+      "asset": "https://github.com/alaydriem/amml-freecam/releases/download/26.71.1/freecam-26.71.1-windows-x64.zip",
+      "sha256": "ce47ed7405db7b6f88d24972a67d9888adc2604f27ace56b26fe929597b2b0a7",
+      "size": 2992436,
+      "published": "2026-12-20T20:28:15Z"
+    },
+    {
       "version": "26.63.8",
       "api_version": 3,
       "asset": "https://github.com/alaydriem/amml-freecam/releases/download/26.63.8/freecam-26.63.8-windows-x64.zip",
