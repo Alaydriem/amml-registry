@@ -27,6 +27,14 @@
   },
   "versions": [
     {
+      "version": "26.71.1",
+      "api_version": 3,
+      "asset": "https://github.com/alaydriem/amml-modmanager/releases/download/26.71.1/modmanager-26.71.1-windows-x64.zip",
+      "sha256": "d065c579824cfa2e029ddebe99a53c797dfcd072567722926b4b885c1c020d4d",
+      "size": 6941602,
+      "published": "2026-12-20T19:58:18Z"
+    },
+    {
       "version": "26.70.3",
       "api_version": 3,
       "asset": "https://github.com/alaydriem/amml-modmanager/releases/download/26.70.3/modmanager-26.70.3-windows-x64.zip",
