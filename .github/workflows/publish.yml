@@ -1,39 +1,44 @@
 name: Publish
 
-# Adds one AMML or mod release to the registry. The release workflows of alaydriem/amml and of each mod repo send
-# `amml-released` after they create their GitHub release. Run it by hand to retry or to backfill a release.
+# Holds, releases, promotes or removes one AMML or mod release. The release workflows of alaydriem/amml and of each mod
+# repo send `amml-released` after they create their GitHub release. Run it by hand to promote or remove a release, or
+# to retry or backfill one.
 on:
   repository_dispatch:
     types: [amml-released]
   workflow_dispatch:
     inputs:
       kind:
-        description: amml or mod
+        description: amml-held, mod-staged, promote, remove-amml (held releases only) or remove-mod (held only)
         required: true
         type: choice
-        options: [amml, mod]
+        options: [amml-held, mod-staged, promote, remove-amml, remove-mod]
       repo:
-        description: Repo that made the release, owner/name (for example alaydriem/amml-zoom)
+        description: Repo that made the release, owner/name (for example alaydriem/amml-zoom); remove-* ignores it
         required: true
         type: string
       namespace:
-        description: Mod namespace (mod only)
+        description: Mod namespace (mod-staged and remove-mod only)
         required: false
         type: string
       name:
-        description: Mod name (mod only)
+        description: Mod name (mod-staged and remove-mod only)
         required: false
         type: string
       version:
         description: Release version (for example 26.60.1)
         required: true
         type: string
+      amml_ref:
+        description: AMML tag the mod was built against, or public (mod-staged only)
+        required: false
+        type: string
       api_version:
-        description: AMML API version (amml only)
+        description: AMML API version (amml-held only)
         required: false
         type: string
       game_versions:
-        description: Tested game versions, comma separated (amml only)
+        description: Tested game versions, comma separated (amml-held only)
         required: false
         type: string
 
@@ -56,7 +61,7 @@ jobs:
     runs-on: windows-latest
     timeout-minutes: 20
     outputs:
-      changed: ${{ steps.add.outputs.changed }}
+      public_changed: ${{ steps.add.outputs.public_changed }}
       tag: ${{ steps.tag.outputs.tag }}
     steps:
       - name: Get the GitHub App token
@@ -109,6 +114,7 @@ jobs:
       # through the environment.
       - name: Read the release
         id: release
+        working-directory: registry
         env:
           EVENT: ${{ github.event_name }}
           PAYLOAD_KIND: ${{ github.event.client_payload.kind }}
@@ -118,6 +124,7 @@ jobs:
           PAYLOAD_VERSION: ${{ github.event.client_payload.version }}
           PAYLOAD_API_VERSION: ${{ github.event.client_payload.api_version }}
           PAYLOAD_GAME_VERSIONS: ${{ github.event.client_payload.game_versions }}
+          PAYLOAD_AMML: ${{ github.event.client_payload.amml }}
           INPUT_KIND: ${{ inputs.kind }}
           INPUT_REPO: ${{ inputs.repo }}
           INPUT_NAMESPACE: ${{ inputs.namespace }}
@@ -125,41 +132,14 @@ jobs:
           INPUT_VERSION: ${{ inputs.version }}
           INPUT_API_VERSION: ${{ inputs.api_version }}
           INPUT_GAME_VERSIONS: ${{ inputs.game_versions }}
-        run: |
-          set -eu
-          if [ "$EVENT" = "repository_dispatch" ]; then
-            kind="$PAYLOAD_KIND"; repo="$PAYLOAD_REPO"; namespace="$PAYLOAD_NAMESPACE"; name="$PAYLOAD_NAME"
-            version="$PAYLOAD_VERSION"; api_version="$PAYLOAD_API_VERSION"; game_versions="$PAYLOAD_GAME_VERSIONS"
-          else
-            kind="$INPUT_KIND"; repo="$INPUT_REPO"; namespace="$INPUT_NAMESPACE"; name="$INPUT_NAME"
-            version="$INPUT_VERSION"; api_version="$INPUT_API_VERSION"; game_versions="$INPUT_GAME_VERSIONS"
-          fi
-          check() {
-            if ! [[ "$2" =~ $3 ]]; then
-              echo "::error::$1 '$2' is not in the expected shape"
-              exit 1
-            fi
-          }
-          check kind "$kind" '^(amml|mod)$'
-          check repo "$repo" '^[A-Za-z0-9._-]+/[A-Za-z0-9._-]+$'
-          check version "$version" '^(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)\.(0|[1-9][0-9]*)$'
-          if [ "$kind" = "mod" ]; then
-            check namespace "$namespace" '^[a-z0-9][a-z0-9_-]*$'
-            check name "$name" '^[a-z0-9][a-z0-9_-]*$'
-          else
-            check api_version "$api_version" '^[1-9][0-9]*$'
-            check game_versions "$game_versions" '^[0-9]+(\.[0-9]+){3}(,[0-9]+(\.[0-9]+){3})*$'
-          fi
-          {
-            echo "kind=$kind"; echo "repo=$repo"; echo "namespace=$namespace"; echo "name=$name"
-            echo "version=$version"; echo "api_version=$api_version"; echo "game_versions=$game_versions"
-          } >> "$GITHUB_OUTPUT"
+          INPUT_AMML_REF: ${{ inputs.amml_ref }}
+        run: bash scripts/read-release.sh
 
       # Up to 5 tries. Each try starts from the current default branch, so a run that merged in the meantime is part
       # of this run's tree; a pull request that cannot merge because the base moved is rebuilt on the new base.
-      # The tool exits 0 when the tree changed and 10 when the release is already listed. The pull request is the
-      # audit record. A failure before the merge leaves it open and publishes nothing.
-      - name: Add the release to the registry
+      # The tool exits 0 when the tree changed, which can be preview/ only, and 10 when there is nothing to do. The
+      # pull request is the audit record. A failure before the merge leaves it open and publishes nothing.
+      - name: Change the registry
         id: add
         working-directory: registry
         env:
@@ -172,11 +152,20 @@ jobs:
           VERSION: ${{ steps.release.outputs.version }}
           API_VERSION: ${{ steps.release.outputs.api_version }}
           GAME_VERSIONS: ${{ steps.release.outputs.game_versions }}
+          AMML: ${{ steps.release.outputs.amml }}
         run: |
           set -u
-          tool="$GITHUB_WORKSPACE/amml/target/release/amml-registry"
-          branch="registry/${REPO#*/}-$VERSION"
-          title="Add ${REPO#*/} $VERSION"
+          export TOOL="$GITHUB_WORKSPACE/amml/target/release/amml-registry"
+          # a removal ignores the repo, so its names and its pull request do not use it
+          case "$KIND" in
+            amml-held) subject="${REPO#*/}"; title="Hold ${REPO#*/} $VERSION" ;;
+            mod-staged) subject="${REPO#*/}"; title="Release ${REPO#*/} $VERSION" ;;
+            promote) subject="${REPO#*/}"; title="Promote ${REPO#*/} $VERSION" ;;
+            remove-amml) subject=amml; title="Remove held amml $VERSION" ;;
+            remove-mod) subject="$NAMESPACE-$NAME"; title="Remove held $NAMESPACE/$NAME $VERSION" ;;
+            *) echo "::error::unknown kind '$KIND'"; exit 1 ;;
+          esac
+          branch="registry/$KIND-$subject-$VERSION"
           git config user.name "amml-registry[bot]"
           git config user.email "amml-registry@users.noreply.github.com"
           for attempt in 1 2 3 4 5; do
@@ -185,53 +174,53 @@ jobs:
             git checkout -q -B "$branch" "origin/$DEFAULT_BRANCH"
             git clean -fdq
             set +e
-            if [ "$KIND" = "mod" ]; then
-              out=$("$tool" add-mod --tree . --allow mods.hcl --repo "$REPO" \
-                --namespace "$NAMESPACE" --name "$NAME" --version "$VERSION")
-            else
-              out=$("$tool" add-amml --tree . --allow mods.hcl --repo "$REPO" \
-                --version "$VERSION" --api-version "$API_VERSION" --game-versions "$GAME_VERSIONS")
-            fi
+            out=$(bash scripts/run-tool.sh)
             code=$?
             set -e
             echo "$out"
             case "$code" in
               0) ;;
               10)
-                echo "changed=false" >> "$GITHUB_OUTPUT"
-                echo "::notice::$REPO $VERSION is already listed"
+                echo "::notice::$title: nothing to change"
                 exit 0
                 ;;
               *) exit "$code" ;;
             esac
             git add -A
+            public_changed=true
+            if git diff --cached --quiet "origin/$DEFAULT_BRANCH" -- registry.json; then
+              public_changed=false
+            fi
             git commit -q -m "$title"
             git push --force origin "$branch"
-            number=$(gh pr list --head "$branch" --state open --json number --jq '.[0].number // empty')
+            number=$(gh pr list --head "$branch" --state open --json number --jq '.[0].number // empty' | tr -d '\r')
             if [ -z "$number" ]; then
-              body=$(printf 'Release: https://github.com/%s/releases/tag/%s\n\n%s\n' "$REPO" "$VERSION" "$out")
-              url=$(gh pr create --head "$branch" --title "$title" --body "$body")
+              case "$KIND" in
+                remove-*) body="$out" ;;
+                *) body=$(printf 'Release: https://github.com/%s/releases/tag/%s\n\n%s\n' "$REPO" "$VERSION" "$out") ;;
+              esac
+              url=$(gh pr create --head "$branch" --title "$title" --body "$body" | tr -d '\r')
               number="${url##*/}"
             fi
             if gh pr merge "$number" --squash --delete-branch; then
               merged=true
             else
-              merged=$(gh pr view "$number" --json state --jq '.state == "MERGED"')
+              merged=$(gh pr view "$number" --json state --jq '.state == "MERGED"' | tr -d '\r')
             fi
             if [ "$merged" = "true" ]; then
-              echo "changed=true" >> "$GITHUB_OUTPUT"
+              echo "public_changed=$public_changed" >> "$GITHUB_OUTPUT"
               exit 0
             fi
             echo "::warning::try $attempt did not merge; starting again from $DEFAULT_BRANCH"
             sleep 10
           done
-          echo "::error::the pull request for $REPO $VERSION did not merge after 5 tries"
+          echo "::error::$title: the pull request did not merge after 5 tries"
           exit 1
 
       # The first free YYYY.MM.DD-N tag; the tag is created by the release job after the deploy.
       - name: Name the registry release
         id: tag
-        if: ${{ steps.add.outputs.changed == 'true' }}
+        if: ${{ steps.add.outputs.public_changed == 'true' }}
         working-directory: registry
         env:
           GH_TOKEN: ${{ steps.app-token.outputs.token }}
@@ -244,8 +233,9 @@ jobs:
           tag=$("$tool" next-tag --date "$(date -u +%Y-%m-%d)" --existing $existing)
           echo "tag=$tag" >> "$GITHUB_OUTPUT"
 
-  # Runs after every successful publish, including "already listed", so a run that merged but failed before the
-  # deploy is healed by running it again.
+  # Runs after every successful publish, including "nothing to change", so a run that merged but failed before the
+  # deploy is healed by running it again. A second remove-* fails instead: after a removal that merged but did not
+  # deploy, run kind promote for alaydriem/amml with a version that registry.json lists. It changes nothing and deploys.
   deploy:
     needs: publish
     runs-on: ubuntu-latest
@@ -272,7 +262,7 @@ jobs:
           set -eu
           mkdir site
           cp registry.json names.json site/
-          for dir in index mods icons; do
+          for dir in index mods icons preview; do
             if [ -d "$dir" ]; then cp -r "$dir" "site/$dir"; fi
           done
 
@@ -286,7 +276,7 @@ jobs:
   # A tagged copy of registry.json for audit and rollback. The launcher reads the Pages URL, not this release.
   release:
     needs: [publish, deploy]
-    if: ${{ needs.publish.outputs.changed == 'true' }}
+    if: ${{ needs.publish.outputs.public_changed == 'true' }}
     runs-on: ubuntu-latest
     timeout-minutes: 10
     permissions:

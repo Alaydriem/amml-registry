@@ -1,0 +1,97 @@
+{
+  "schema": 2,
+  "id": "@alaydriem/stratum",
+  "namespace": "alaydriem",
+  "name": "stratum",
+  "repo": "alaydriem/amml-stratum",
+  "core": false,
+  "default": true,
+  "listing": {
+    "title": "Stratum",
+    "summary": "Import .mcstructure files and build over ghost blocks layer by layer.",
+    "description": "Litematica for Bedrock. Everything you wished Structura or HoloPrint could be. Import, manage, and render ghost blocks in the game with a powerful F10 menu, with support for big builds, Easy Place, block opacity, structure position and rotation, and cycling through different structures. Stratum lets you see your ghost blocks out to your maximum render distance without the lag, with performance for millions of blocks.\n",
+    "authors": [
+      "Charles R. Portwood II"
+    ],
+    "license": "BSD-3-Clause",
+    "source": "https://github.com/alaydriem/amml-stratum",
+    "homepage": "https://github.com/alaydriem/amml-stratum#readme",
+    "tags": [
+      "structures",
+      "mcstructure",
+      "building",
+      "schematic",
+      "litematica"
+    ],
+    "icon": "icons/@alaydriem/stratum.png"
+  },
+  "versions": [
+    {
+      "version": "26.71.1",
+      "api_version": 3,
+      "asset": "https://github.com/alaydriem/amml-stratum/releases/download/26.71.1/stratum-26.71.1-windows-x64.zip",
+      "sha256": "66d14eabdb2b6556728fe39527e644df93e1938c9773c7688963e1ad232516cc",
+      "size": 4035556,
+      "published": "2026-12-20T20:51:15Z"
+    },
+    {
+      "version": "26.65.3",
+      "api_version": 3,
+      "asset": "https://github.com/alaydriem/amml-stratum/releases/download/26.65.3/stratum-26.65.3-windows-x64.zip",
+      "sha256": "74bba7ebac1a3efb9e831fe691acc64feb6eabd29019f7a44c6ed02a10597c30",
+      "size": 3975836,
+      "published": "2026-12-04T22:27:54Z"
+    },
+    {
+      "version": "26.65.2",
+      "api_version": 3,
+      "asset": "https://github.com/alaydriem/amml-stratum/releases/download/26.65.2/stratum-26.65.2-windows-x64.zip",
+      "sha256": "99bd749196a13b2e4a7fc9d4036a3a78b062a57ee761adef5ddbef593c059d71",
+      "size": 3978416,
+      "published": "2026-12-03T03:05:52Z"
+    },
+    {
+      "version": "26.63.8",
+      "api_version": 3,
+      "asset": "https://github.com/alaydriem/amml-stratum/releases/download/26.63.8/stratum-26.63.8-windows-x64.zip",
+      "sha256": "a10f59177912f6e3393ce19cc1cc8659e8ddbf6bda920363e5750861e2ee2e31",
+      "size": 3955289,
+      "published": "2026-11-27T04:47:08Z"
+    },
+    {
+      "version": "26.63.6",
+      "api_version": 2,
+      "asset": "https://github.com/alaydriem/amml-stratum/releases/download/26.63.6/stratum-26.63.6-windows-x64.zip",
+      "sha256": "cd23bfe0c7b04559dbb2b0b2180a3c60d905a4e0fa9509cd9b4f9f60ace7268f",
+      "size": 3673069,
+      "published": "2026-11-16T04:10:42Z",
+      "min_amml": "26.60.6"
+    },
+    {
+      "version": "26.63.4",
+      "api_version": 2,
+      "asset": "https://github.com/alaydriem/amml-stratum/releases/download/26.63.4/stratum-26.63.4-windows-x64.zip",
+      "sha256": "426f07d831b1c40c1bef5c61a9f0822985084bd4c9ba684eec714acc9f8316c0",
+      "size": 3638631,
+      "published": "2026-11-10T20:49:26Z",
+      "min_amml": "26.60.6"
+    },
+    {
+      "version": "26.62.0",
+      "api_version": 2,
+      "asset": "https://github.com/alaydriem/amml-stratum/releases/download/26.62.0/stratum-26.62.0-windows-x64.zip",
+      "sha256": "008c727c08a89675372c9b2e8f7085a9a3e63659ffc2cab748baf49a383fc2ee",
+      "size": 3606015,
+      "published": "2026-11-05T23:45:12Z",
+      "min_amml": "26.60.6"
+    },
+    {
+      "version": "26.60.6",
+      "api_version": 2,
+      "asset": "https://github.com/alaydriem/amml-stratum/releases/download/26.60.6/stratum-26.60.6-windows-x64.zip",
+      "sha256": "59a445ccc0e1084cdd7f8f4feea511d2a52f25fb2b5b938eac49cd227d0973b8",
+      "size": 3605084,
+      "published": "2026-11-05T00:34:05Z"
+    }
+  ]
+}

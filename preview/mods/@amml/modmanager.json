@@ -1,0 +1,147 @@
+{
+  "schema": 2,
+  "id": "@amml/modmanager",
+  "namespace": "amml",
+  "name": "modmanager",
+  "repo": "alaydriem/amml-modmanager",
+  "core": true,
+  "default": true,
+  "listing": {
+    "title": "Alaydriem's Mod Manager",
+    "summary": "One panel for every AMML mod: keybinds, settings, key clashes, and turning mods on or off.",
+    "description": "AMML's mod manager lets you manage, toggle, and configure your mods without leaving the game.\n",
+    "authors": [
+      "Charles R. Portwood II"
+    ],
+    "license": "BSD-3-Clause",
+    "source": "https://github.com/alaydriem/amml-modmanager",
+    "homepage": "https://github.com/alaydriem/amml-modmanager#readme",
+    "tags": [
+      "manager",
+      "keybinds",
+      "settings",
+      "overlay",
+      "tools"
+    ],
+    "icon": "icons/@amml/modmanager.png"
+  },
+  "versions": [
+    {
+      "version": "26.71.2",
+      "api_version": 3,
+      "asset": "https://github.com/alaydriem/amml-modmanager/releases/download/26.71.2/modmanager-26.71.2-windows-x64.zip",
+      "sha256": "1858fb32ddee00d0292e502d0b69e792c96673b600974970f900eb4722269989",
+      "size": 6940722,
+      "published": "2026-12-22T06:36:55Z"
+    },
+    {
+      "version": "26.71.1",
+      "api_version": 3,
+      "asset": "https://github.com/alaydriem/amml-modmanager/releases/download/26.71.1/modmanager-26.71.1-windows-x64.zip",
+      "sha256": "d065c579824cfa2e029ddebe99a53c797dfcd072567722926b4b885c1c020d4d",
+      "size": 6941602,
+      "published": "2026-12-20T19:58:18Z"
+    },
+    {
+      "version": "26.70.3",
+      "api_version": 3,
+      "asset": "https://github.com/alaydriem/amml-modmanager/releases/download/26.70.3/modmanager-26.70.3-windows-x64.zip",
+      "sha256": "c78608034e3f917545efad800cafd4c041be38eb0aba93aff77b371c68cf9bbc",
+      "size": 6937664,
+      "published": "2026-12-12T19:07:53Z"
+    },
+    {
+      "version": "26.70.1",
+      "api_version": 3,
+      "asset": "https://github.com/alaydriem/amml-modmanager/releases/download/26.70.1/modmanager-26.70.1-windows-x64.zip",
+      "sha256": "6b9400c01b50b048f5cf5ecf491bfa266fa8a5dc8b753685ef3c2ceff6f90b78",
+      "size": 3908777,
+      "published": "2026-12-09T04:51:10Z"
+    },
+    {
+      "version": "26.70.0",
+      "api_version": 3,
+      "asset": "https://github.com/alaydriem/amml-modmanager/releases/download/26.70.0/modmanager-26.70.0-windows-x64.zip",
+      "sha256": "3ade383f7a56e4a50fd008f146c04ff7cfa00c950452c8396299505701aa21fb",
+      "size": 3876338,
+      "published": "2026-12-09T01:48:25Z"
+    },
+    {
+      "version": "26.65.2",
+      "api_version": 3,
+      "asset": "https://github.com/alaydriem/amml-modmanager/releases/download/26.65.2/modmanager-26.65.2-windows-x64.zip",
+      "sha256": "79cfb2f17fe97d61fd726f3fe16c54aa75bdf367acc311bbda7d16520e37f121",
+      "size": 3540995,
+      "published": "2026-12-02T19:57:26Z"
+    },
+    {
+      "version": "26.65.0",
+      "api_version": 3,
+      "asset": "https://github.com/alaydriem/amml-modmanager/releases/download/26.65.0/modmanager-26.65.0-windows-x64.zip",
+      "sha256": "0068dc191476c28671bf0231a8033c8ea39921e6c78322954366ff028895b6af",
+      "size": 3539254,
+      "published": "2026-11-28T22:18:45Z"
+    },
+    {
+      "version": "26.63.8",
+      "api_version": 3,
+      "asset": "https://github.com/alaydriem/amml-modmanager/releases/download/26.63.8/modmanager-26.63.8-windows-x64.zip",
+      "sha256": "ff6e29f2c38bb1b3350c3da8acb60fc3b69f5256e8850c26e590784047ac72d2",
+      "size": 3538950,
+      "published": "2026-11-27T01:15:47Z"
+    },
+    {
+      "version": "26.63.6",
+      "api_version": 2,
+      "asset": "https://github.com/alaydriem/amml-modmanager/releases/download/26.63.6/modmanager-26.63.6-windows-x64.zip",
+      "sha256": "c09ca52cf38e965df5e71ccbbed85a2612ec2f9a5117adb04f4c83094132b3f3",
+      "size": 4688794,
+      "published": "2026-11-16T03:48:41Z",
+      "min_amml": "26.60.6"
+    },
+    {
+      "version": "26.63.4",
+      "api_version": 2,
+      "asset": "https://github.com/alaydriem/amml-modmanager/releases/download/26.63.4/modmanager-26.63.4-windows-x64.zip",
+      "sha256": "bd1688cd63ffb9a2ae17d3c1dd36c21ddea057f7d38e614a4a5230e85910ab5f",
+      "size": 4670338,
+      "published": "2026-11-10T19:36:51Z",
+      "min_amml": "26.60.6"
+    },
+    {
+      "version": "26.63.3",
+      "api_version": 2,
+      "asset": "https://github.com/alaydriem/amml-modmanager/releases/download/26.63.3/modmanager-26.63.3-windows-x64.zip",
+      "sha256": "dc5c80f50a16e0cf49f4f5cd623de6c667c08b50ae35c7e05c924face42510b9",
+      "size": 4668105,
+      "published": "2026-11-10T15:29:15Z",
+      "min_amml": "26.60.6"
+    },
+    {
+      "version": "26.63.2",
+      "api_version": 2,
+      "asset": "https://github.com/alaydriem/amml-modmanager/releases/download/26.63.2/modmanager-26.63.2-windows-x64.zip",
+      "sha256": "ea1d617ba2890275754a86d4f485954290772d575e299f91413d823cd0f2b8d7",
+      "size": 4674171,
+      "published": "2026-11-10T13:55:48Z",
+      "min_amml": "26.60.6"
+    },
+    {
+      "version": "26.62.0",
+      "api_version": 2,
+      "asset": "https://github.com/alaydriem/amml-modmanager/releases/download/26.62.0/modmanager-26.62.0-windows-x64.zip",
+      "sha256": "7acde8fb57abacd0d9f1e71eacee77714a6efb3d513c039d4186d75483924d2b",
+      "size": 4652014,
+      "published": "2026-11-05T23:08:18Z",
+      "min_amml": "26.60.6"
+    },
+    {
+      "version": "26.60.6",
+      "api_version": 2,
+      "asset": "https://github.com/alaydriem/amml-modmanager/releases/download/26.60.6/modmanager-26.60.6-windows-x64.zip",
+      "sha256": "1b30046c741be6c20b77f8d1bc3c98cfae89c6ccbc9e0ed6c81088fbc348336a",
+      "size": 4651128,
+      "published": "2026-11-04T23:46:10Z"
+    }
+  ]
+}

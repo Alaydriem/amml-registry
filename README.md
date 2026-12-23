@@ -14,16 +14,31 @@ The launcher's default registry URL is the GitHub Pages address of `registry.jso
 
 ## How a release gets in
 
+A new release is held before it is public. Only `preview/` lists a held release, at
+`https://alaydriem.github.io/amml-registry/preview/registry.json`. The public files do not change until a promote.
+
 1. A mod repo or `alaydriem/amml` creates its GitHub release. Its release workflow then sends an `amml-released`
    dispatch to this repo.
-2. `publish.yml` downloads the release zip and `SHA256SUMS.txt`, and refuses the release unless:
+2. `publish.yml` acts on the kind of the dispatch:
+   - `amml-held` (`amml` means the same) holds an AMML release;
+   - `mod-staged` names the AMML tag the mod was built against. The mod is held when that AMML is held, and is
+     public at once when that AMML is public;
+   - `promote` makes a held AMML release public, together with the mods held for it. An approval is all or nothing.
+     It drops the older held releases of the same MAJOR.MINOR.
+
+   A dispatch of the old kind `mod` names no AMML tag and is refused. Run the workflow by hand for it.
+3. To hold or publish a release, the workflow downloads the release zip and `SHA256SUMS.txt`, and refuses the
+   release unless:
    - the SHA-256 of the zip matches `SHA256SUMS.txt`;
-   - the zip holds one folder `@<namespace>/<name>/`, and its `amml.hcl` names the same namespace, name and version;
-   - the `listing` block of `amml.hcl` passes every rule (title, summary, authors, licence, links, tags, icon);
-   - the repo is the one named for that mod in `mods.hcl`.
-3. The workflow opens a pull request with the changed mod document and the derived files, merges it, and deploys the
-   tree to GitHub Pages. A failed check leaves nothing merged and nothing deployed.
-4. Running the same release again changes nothing. The same version with a different checksum is refused.
+   - for a mod, the zip holds one folder `@<namespace>/<name>/`, and its `amml.hcl` names the same namespace, name
+     and version;
+   - for a mod, the `listing` block of `amml.hcl` passes every rule (title, summary, authors, licence, links, tags,
+     icon);
+   - the repo is the one named in `mods.hcl`.
+4. The workflow opens a pull request with the changed files, merges it, and deploys the tree to GitHub Pages. A
+   failed check leaves nothing merged and nothing deployed. A tagged copy of `registry.json` is made only when that
+   file changed.
+5. Running the same release again changes nothing. The same version with a different checksum is refused.
 
 ## The allow list
 
@@ -32,12 +47,27 @@ The launcher's default registry URL is the GitHub Pages address of `registry.jso
 win over it). A mod with none of these is only installed when the player adds it. To add a mod, send a pull request that
 adds a `mod` block. Private repos do not publish, by convention.
 
+A mod with a held release must not leave the allow list before that release is removed (`remove-mod`).
+
 The `optional` key needs an AMML registry tool that knows it: merge the AMML change before a `mods.hcl` that uses it.
 
 ## Retry or backfill
 
-Run the `Publish` workflow by hand and fill in the release (kind, repo, namespace, name, version; for AMML also the API
-version and the tested game versions).
+Run the `Publish` workflow by hand and choose the kind. `repo` and `version` are always required; `remove-*` ignores
+`repo`.
+
+| Kind | Does | Also fill in |
+| --- | --- | --- |
+| `amml-held` | holds an AMML release | `api_version`, `game_versions` |
+| `mod-staged` | holds or publishes a mod release | `namespace`, `name`, `amml_ref` |
+| `promote` | makes a held AMML release and its mods public | |
+| `remove-amml` | removes a held AMML release and the mods held for it | |
+| `remove-mod` | removes a held mod release | `namespace`, `name` |
+
+`amml_ref` is the AMML tag the mod was built against. Use `public` for a mod release that needs no held AMML, for
+example a backfill, or a release from a workflow that sends no AMML tag: the mod is then public at once. Only a run by
+hand accepts `public`. `public` also publishes a mod release that is now held, before its AMML is public, and removes
+the held entry. The `remove-*` kinds do not remove a public release.
 
 ## Licence
 
