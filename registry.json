@@ -1,11 +1,21 @@
 {
   "schema": 2,
   "name": "Official",
-  "published": "2026-12-22T06:36:55Z",
+  "published": "2026-12-24T17:07:34Z",
   "mod_count": 15,
   "amml": {
     "repo": "alaydriem/amml",
     "versions": [
+      {
+        "version": "26.71.2",
+        "api_version": 3,
+        "game_versions": [
+          "1.26.71.01"
+        ],
+        "asset": "https://github.com/alaydriem/amml/releases/download/26.71.2/amml-26.71.2-windows-x64.zip",
+        "sha256": "790e8cbe4aad1c7e3232b779be08340f9cc84f04a711c9bf243376862caeab85",
+        "size": 3078983
+      },
       {
         "version": "26.71.1",
         "api_version": 3,
