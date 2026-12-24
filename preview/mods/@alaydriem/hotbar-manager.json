@@ -27,6 +27,14 @@
   },
   "versions": [
     {
+      "version": "26.71.1",
+      "api_version": 3,
+      "asset": "https://github.com/alaydriem/amml-hotbar-manager/releases/download/26.71.1/hotbar-manager-26.71.1-windows-x64.zip",
+      "sha256": "7ee01a1f24e6ad4cf53a20a70abbb8ee28b89804d2cd91b2d448eec683f4fea0",
+      "size": 822492,
+      "published": "2026-12-24T21:35:11Z"
+    },
+    {
       "version": "26.63.8",
       "api_version": 3,
       "asset": "https://github.com/alaydriem/amml-hotbar-manager/releases/download/26.63.8/hotbar-manager-26.63.8-windows-x64.zip",
