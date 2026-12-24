@@ -79,6 +79,38 @@
       }
     },
     {
+      "namespace": "alaydriem",
+      "name": "stratum",
+      "amml": "26.71.2",
+      "release": {
+        "version": "26.71.2",
+        "api_version": 3,
+        "asset": "https://github.com/alaydriem/amml-stratum/releases/download/26.71.2/stratum-26.71.2-windows-x64.zip",
+        "sha256": "03a1d44ac25c25492bc2334ab6b33afb19ca6fef0931183d1539b8fc6647b4c7",
+        "size": 4036793,
+        "published": "2026-12-24T06:54:23Z"
+      },
+      "listing": {
+        "title": "Stratum",
+        "summary": "Import .mcstructure files and build over ghost blocks layer by layer.",
+        "description": "Litematica for Bedrock. Everything you wished Structura or HoloPrint could be. Import, manage, and render ghost blocks in the game with a powerful F10 menu, with support for big builds, Easy Place, block opacity, structure position and rotation, and cycling through different structures. Stratum lets you see your ghost blocks out to your maximum render distance without the lag, with performance for millions of blocks.\n",
+        "authors": [
+          "Charles R. Portwood II"
+        ],
+        "license": "BSD-3-Clause",
+        "source": "https://github.com/alaydriem/amml-stratum",
+        "homepage": "https://github.com/alaydriem/amml-stratum#readme",
+        "tags": [
+          "structures",
+          "mcstructure",
+          "building",
+          "schematic",
+          "litematica"
+        ],
+        "icon": "icons/@alaydriem/stratum.png"
+      }
+    },
+    {
       "namespace": "amml",
       "name": "modmanager",
       "amml": "26.71.2",
