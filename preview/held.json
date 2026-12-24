@@ -46,6 +46,39 @@
       }
     },
     {
+      "namespace": "alaydriem",
+      "name": "minimap",
+      "amml": "26.71.2",
+      "release": {
+        "version": "26.71.1",
+        "api_version": 3,
+        "asset": "https://github.com/alaydriem/amml-minimap/releases/download/26.71.1/minimap-26.71.1-windows-x64.zip",
+        "sha256": "6847d554a9f5e70fd43d4ace6b66b06b0c63ef958a7af5c7c1f3db123966e812",
+        "size": 3880145,
+        "published": "2026-12-24T06:49:18Z"
+      },
+      "listing": {
+        "title": "Mini Map",
+        "summary": "Minimap and full-screen world map with waypoints, cave mode, and PNG export.",
+        "description": "A full map mod that grows as you explore the world. View a full map, place waypoints and markers, view chunk borders, find slime chunks, and place a minimap anywhere on your screen during gameplay to find your favorite spots, with support for PNG exports.\n",
+        "authors": [
+          "Charles R. Portwood II"
+        ],
+        "license": "BSD-3-Clause",
+        "source": "https://github.com/alaydriem/amml-minimap",
+        "homepage": "https://github.com/alaydriem/amml-minimap#readme",
+        "tags": [
+          "minimap",
+          "map",
+          "waypoints",
+          "cave-mode",
+          "export",
+          "client"
+        ],
+        "icon": "icons/@alaydriem/minimap.png"
+      }
+    },
+    {
       "namespace": "amml",
       "name": "modmanager",
       "amml": "26.71.2",

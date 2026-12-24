@@ -28,6 +28,14 @@
   },
   "versions": [
     {
+      "version": "26.71.1",
+      "api_version": 3,
+      "asset": "https://github.com/alaydriem/amml-minimap/releases/download/26.71.1/minimap-26.71.1-windows-x64.zip",
+      "sha256": "6847d554a9f5e70fd43d4ace6b66b06b0c63ef958a7af5c7c1f3db123966e812",
+      "size": 3880145,
+      "published": "2026-12-24T06:49:18Z"
+    },
+    {
       "version": "26.63.8",
       "api_version": 3,
       "asset": "https://github.com/alaydriem/amml-minimap/releases/download/26.63.8/minimap-26.63.8-windows-x64.zip",
