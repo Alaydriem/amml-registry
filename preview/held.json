@@ -12,6 +12,39 @@
       "size": 3078983
     }
   ],
-  "mods": [],
+  "mods": [
+    {
+      "namespace": "amml",
+      "name": "modmanager",
+      "amml": "26.71.2",
+      "release": {
+        "version": "26.71.3",
+        "api_version": 3,
+        "asset": "https://github.com/alaydriem/amml-modmanager/releases/download/26.71.3/modmanager-26.71.3-windows-x64.zip",
+        "sha256": "22bde55b7a8b69ba194539fbbe418df05140fbef610071a1b5287e17d2b14cae",
+        "size": 7001937,
+        "published": "2026-12-24T06:32:17Z"
+      },
+      "listing": {
+        "title": "Alaydriem's Mod Manager",
+        "summary": "One panel for every AMML mod: keybinds, settings, key clashes, and turning mods on or off.",
+        "description": "AMML's mod manager lets you manage, toggle, and configure your mods without leaving the game.\n",
+        "authors": [
+          "Charles R. Portwood II"
+        ],
+        "license": "BSD-3-Clause",
+        "source": "https://github.com/alaydriem/amml-modmanager",
+        "homepage": "https://github.com/alaydriem/amml-modmanager#readme",
+        "tags": [
+          "manager",
+          "keybinds",
+          "settings",
+          "overlay",
+          "tools"
+        ],
+        "icon": "icons/@amml/modmanager.png"
+      }
+    }
+  ],
   "replaced": {}
 }
