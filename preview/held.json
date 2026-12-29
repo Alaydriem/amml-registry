@@ -14,6 +14,38 @@
   ],
   "mods": [
     {
+      "namespace": "alaydriem",
+      "name": "freecam",
+      "amml": "26.71.4",
+      "release": {
+        "version": "26.71.3",
+        "api_version": 3,
+        "asset": "https://github.com/alaydriem/amml-freecam/releases/download/26.71.3/freecam-26.71.3-windows-x64.zip",
+        "sha256": "6d1a166bf18c70a95fec108ba3832cb14045a7213533a847ba3944ea3d8c1778",
+        "size": 2998658,
+        "published": "2026-12-29T13:41:36Z"
+      },
+      "listing": {
+        "title": "Freecam",
+        "summary": "Free camera with keyframed camera paths for recording smooth shots.",
+        "description": "A free camera mod to look at builds and scout out areas independently of your player position. It also has basic cinematic tools: create simple keyframe paths and quickly take screenshots.\n",
+        "authors": [
+          "Charles R. Portwood II"
+        ],
+        "license": "BSD-3-Clause",
+        "source": "https://github.com/alaydriem/amml-freecam",
+        "homepage": "https://github.com/alaydriem/amml-freecam#readme",
+        "tags": [
+          "freecam",
+          "camera",
+          "cinematic",
+          "recording",
+          "client"
+        ],
+        "icon": "icons/@alaydriem/freecam.png"
+      }
+    },
+    {
       "namespace": "amml",
       "name": "modmanager",
       "amml": "26.71.4",
