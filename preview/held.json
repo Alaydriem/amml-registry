@@ -1,6 +1,17 @@
 {
   "schema": 1,
-  "amml": [],
+  "amml": [
+    {
+      "version": "26.71.5",
+      "api_version": 3,
+      "game_versions": [
+        "1.26.71.01"
+      ],
+      "asset": "https://github.com/alaydriem/amml/releases/download/26.71.5/amml-26.71.5-windows-x64.zip",
+      "sha256": "6a0e8c021f7b7e9869e230dfe9cadae9dca272f3fafdea30444eb296ca0f3311",
+      "size": 3142085
+    }
+  ],
   "mods": [],
   "replaced": {}
 }
