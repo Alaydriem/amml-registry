@@ -27,6 +27,14 @@
   },
   "versions": [
     {
+      "version": "26.71.5",
+      "api_version": 3,
+      "asset": "https://github.com/alaydriem/amml-heads/releases/download/26.71.5/heads-26.71.5-windows-x64.zip",
+      "sha256": "22abb5212824cf764370f0e6f02e7222c8407f11445eb2efe03258c2c1131002",
+      "size": 838511,
+      "published": "2026-12-31T21:14:08Z"
+    },
+    {
       "version": "26.63.8",
       "api_version": 3,
       "asset": "https://github.com/alaydriem/amml-heads/releases/download/26.63.8/heads-26.63.8-windows-x64.zip",
